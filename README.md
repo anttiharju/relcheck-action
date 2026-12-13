@@ -1,6 +1,6 @@
 # relcheck-action
 
-This action runs [relcheck](https://github.com/anttiharju/relcheck/releases/tag/v2.0.3) on all `*.md` files that Git tracks.
+This action runs [relcheck](https://github.com/anttiharju/relcheck/releases/tag/v2.0.4) on all `*.md` files that Git tracks.
 It compares the SHA-256 checksum of the executable with the release checksum before each run, including cache hits.
 
 ## Usage
@@ -17,7 +17,7 @@ jobs:
       - uses: anttiharju/relcheck-action@v2
 ```
 
-For a specific version, use `anttiharju/relcheck-action@v2.0.3`.
+For a specific version, use `anttiharju/relcheck-action@v2.0.4`.
 
 Supported runners:
 
