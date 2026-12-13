@@ -11,7 +11,7 @@ runs:
       id: check
       shell: sh
       env:
-        VERSION: "2.0.4"
+        VERSION: "2.0.5"
       run: |
         "$GITHUB_ACTION_PATH/steps/cache.sh"
     - name: Generate target triple
@@ -28,14 +28,14 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ steps.check.outputs.directory }}/relcheck
-        key: relcheck_2.0.4_${{ steps.target.outputs.triple }}
+        key: relcheck_2.0.5_${{ steps.target.outputs.triple }}
     - if: steps.check.outputs.installed != 'true' && steps.cache.outputs.cache-hit != 'true'
       name: Download executable
       working-directory: ${{ steps.check.outputs.directory }}
       shell: sh
       env:
         GH_TOKEN: ${{ github.token }}
-        VERSION: "2.0.4"
+        VERSION: "2.0.5"
         TARGET: ${{ steps.target.outputs.triple }}
       run: |
         "$GITHUB_ACTION_PATH/steps/install.sh"
@@ -44,9 +44,9 @@ runs:
       env:
         BINARY: "${{ steps.check.outputs.directory }}/relcheck"
         TARGET: ${{ steps.target.outputs.triple }}
-        MACOS_ARM_SHA: "ce68b9b6d2672172d7c8922b36e9cd5d5f9a6e5a05a51eec0e9d7cb09872bc5d"
-        LINUX_ARM_SHA: "673cdeadd21b64691ebe60d03950f0bc3a05f274de1a60e0c2d6172a14adde66"
-        LINUX_X64_SHA: "fb4e68f4623107485e10700b2aaeb06d9e7b4c8702f6705b872768e120c2e832"
+        MACOS_ARM_SHA: "187932b4095a2d52c8f6621851a6ea1234569ba79a8f97d435c3e45aa26d42be"
+        LINUX_ARM_SHA: "9869dadf6aa9a0b2807abbc7576b94db115a5ab0e3239b5df9edfac26258726d"
+        LINUX_X64_SHA: "779ce3293eb7a4226388a6650c01fe9ed8bb5de7f714b0348bdbc584b8724f5f"
       run: |
         "$GITHUB_ACTION_PATH/steps/verify.sh"
     - name: Run relcheck
